@@ -49,7 +49,7 @@ em um base de dados e tendo gráficos disponíveis sobre o desempenho do que foi
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com
+git clone https://github.com](https://github.com/henriquecl660/CryptoSheet.APP.git
 
 # 2. Acesse a pasta
 cd CryptoSheet.APP
