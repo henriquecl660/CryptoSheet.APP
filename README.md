@@ -1,78 +1,92 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# CryptoSheet.APP
 
-Currently, two official plugins are available:
+Permite que o usuário insira um arquivo com suas transações realizadas em corretoras de criptomoedas.
+Com essa aplicação é possível ter informações e visualizar as transações realizadas, armazenando suas informações 
+em um base de dados e tendo gráficos disponíveis sobre o desempenho do que foi transacionado.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Sumário
 
-## React Compiler
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Pré-requisitos](#pré-requisitos)
+- [Como rodar o projeto](#como-rodar-o-projeto)
+- [Variáveis de ambiente](#variáveis-de-ambiente)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Scripts disponíveis](#scripts-disponíveis)
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Funcionalidades
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- [x] Autenticação de usuário
+- [x] Busca de transações
+- [x] Listagem de transações
+- [x] Inserção de transações via planilha de Excel
+- [x] Alteração de senha do usuário
+- [x] Encerramento de sessão  
 
-## Expanding the ESLint configuration
+## Tecnologias
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React** + **Vite**
+- **TypeScript**
+- **Tailwind CSS**
+- **ESLint**
+- **Axios**
+- **React-hook-form**
+- **Zod**
+- **React-toastify**
+- **React-router-dom**
+- **React-dropzone**
+- **Tailwind-merge**
+- **Lucide-react**
+- **Recharts/devtools**
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Pré-requisitos
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js (v22.20.0)
+- npm, pnpm ou yarn
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Como rodar o projeto
 
+```bash
+# 1. Clone o repositório
+git clone https://github.com
+
+# 2. Acesse a pasta
+cd CryptoSheet.APP
+
+# 3. Instale as dependências
+npm install
+
+# 4. Inicie o servidor de desenvolvimento
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Variáveis de ambiente
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Edite `.env` que contem o valor:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```env
+VITE_CRYPTO_API_URL = `https://localhost:7215`
 ```
+
+## Estrutura de pastas
+
+```text
+src/
+├── assets/
+├── components/
+├── contexts/
+├── models/
+├── pages/
+├── routes/
+├── services/
+└── App.tsx
+```
+
+## Scripts disponíveis
+
+
+| Comando | Descrição |
+| :--- | :--- |
+| `npm run dev` | Sobe o ambiente de desenvolvimento |
+| `npm run lint` | Executa a análise estática |
